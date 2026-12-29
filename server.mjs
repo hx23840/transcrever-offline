@@ -22,7 +22,7 @@ const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',
   '.json': 'application/json',
-  '.ttf': 'font/ttf',
+  '.woff2': 'font/woff2',
   '.wasm': 'application/wasm',
   '.bin': 'application/octet-stream',
   '.txt': 'text/plain; charset=utf-8',
@@ -34,8 +34,6 @@ const paths = [
   'english-preview.png',
   'packs.js',
   'app.js',
-  'update',
-  'update.js',
   'visits.js',
   'library.js',
   'preview.png',
@@ -48,7 +46,7 @@ const paths = [
   'assets.json',
   'logo.svg',
   'festival.wav',
-  'manrope.ttf',
+  'manrope-latin.woff2',
   'licenses/manrope.txt',
   'licenses/silero.txt',
   'licenses/gpl.txt',
@@ -92,9 +90,17 @@ const server = createServer((req, res) => {
   if (
     !['127.0.0.1:' + port, 'localhost:' + port].includes(req.headers.host) ||
     !['GET', 'HEAD'].includes(req.method) ||
-    (!files.has(path) && !packs.has(path) && !pagePaths.includes(path + '/'))
+    (path !== '/update' && !files.has(path) && !packs.has(path) && !pagePaths.includes(path + '/'))
   ) {
     res.writeHead(404).end();
+    return;
+  }
+  if (path === '/update') {
+    const url = new URL(req.url, 'http://localhost');
+    res.writeHead(302, {
+      Location: url.searchParams.has('en') ? '/en/' : '/',
+      'Cache-Control': 'no-store',
+    }).end();
     return;
   }
   if (!path.endsWith('/') && pagePaths.includes(path + '/')) {

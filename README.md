@@ -43,7 +43,7 @@ Inspecione o HTML, /robots.txt, /sitemap.xml e /preview.png em http://127.0.0.1:
 
 ## Desenvolvimento e testes
 
-Arquivos estáticos em site/, sem etapa de compilação. Reinicie o servidor após editar os arquivos. Abra /update em uma nova aba para atualizar sem recarregar uma gravação em andamento. A versão do cache deriva do conteúdo servido. Use PORT para alterar a porta.
+Arquivos estáticos em site/, sem etapa de compilação. Reinicie o servidor após editar os arquivos. Abra a página inicial em uma nova aba para manter uma gravação em andamento. A versão do cache deriva do conteúdo servido. Use PORT para alterar a porta.
 
 ```sh
 npm test

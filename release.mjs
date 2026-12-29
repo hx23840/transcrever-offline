@@ -71,7 +71,7 @@ function versionShell(bytes) {
 }
 await emit(
   '/api/version',
-  JSON.stringify({ version: '0.2.4', sourceSha256: digest })
+  JSON.stringify({ version: '0.2.5', sourceSha256: digest })
 );
 for (const [path, bytes] of files) {
   if (path === '/index.html' || path.startsWith('/assets/')) continue;
@@ -83,7 +83,14 @@ for (const [path, bytes] of files) {
     );
     await emit(
       path + 'index.html',
-      Buffer.from(versionShell(bytes).replace('<!-- release-sources -->', links))
+      Buffer.from(
+        versionShell(bytes)
+          .replace('<!-- release-sources -->', links)
+          .replace(
+            /<link rel="stylesheet" href="(\/(?:style|landing)\.css)\?v=[a-f0-9]+">/g,
+            (_, file) => '<style>' + files.get(file).toString() + '</style>'
+          )
+      )
     );
   } else if (path === '/sw.js')
     await emit(

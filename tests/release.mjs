@@ -14,8 +14,10 @@ for (const path of Object.keys(routes)) {
   assert.equal(r.headers.get('set-cookie'), null);
   const html = await r.text();
   assert.ok(html.includes('href="' + canonical + path + '"'));
-  const assets = ['style.css', 'app.js', 'visits.js'];
-  if (path === '/' || path === '/en/') assets.push('landing.css');
+  assert.ok(!html.includes('rel="stylesheet"'));
+  assert.ok(html.includes('<style>') && html.includes('/manrope-latin.woff2'));
+  assert.ok(!r.headers.get('cache-control').includes('no-transform'));
+  const assets = ['app.js', 'visits.js'];
   for (const file of assets) {
     const url = '/' + file + '?v=' + version.sourceSha256.slice(0, 12);
     assert.ok(html.includes('"' + url + '"'), path + ' ' + file);
@@ -28,6 +30,13 @@ for (const path of Object.keys(routes)) {
   assert.ok(html.includes('href="/licenses/gpl.txt"'));
   assert.doesNotMatch(html, /localhost|127\.0\.0\.1|class="locales"|noindex/);
 }
+for (const [from, to] of [['/update', '/'], ['/update?en', '/en/']]) {
+  const res = await get(from, { redirect: 'manual' });
+  assert.equal(res.status, 302);
+  assert.equal(new URL(res.headers.get('location'), origin).href, origin + to);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+}
+assert.equal((await get('/update.js')).status, 404);
 const hash = async (path) => {
   const res = await get(path);
   assert.equal(res.status, 200, path);
@@ -36,7 +45,7 @@ const hash = async (path) => {
     .digest('hex');
 };
 assert.match(version.sourceSha256, /^[a-f0-9]{64}$/);
-for (const v of ['0.2.0', '0.2.1', '0.2.2', '0.2.3', version.version]) {
+for (const v of ['0.2.0', '0.2.1', '0.2.2', '0.2.3', '0.2.4', version.version]) {
   const path = '/source/' + v + '/download';
   assert.equal((await get(path)).status, 404);
   assert.equal((await get(path, { method: 'HEAD' })).status, 404);

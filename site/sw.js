@@ -16,7 +16,7 @@ const shell = [
   '/visits.js',
   '/transcript.js',
   '/asr.js',
-  '/manrope.ttf',
+  '/manrope-latin.woff2',
   '/logo.svg',
   '/festival.wav',
   '/example.png',

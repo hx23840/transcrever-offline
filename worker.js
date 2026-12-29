@@ -10,7 +10,7 @@ const headers = {
   'Permissions-Policy': 'microphone=(self), camera=(), geolocation=()',
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
-  'Cache-Control': 'no-cache, no-transform',
+  'Cache-Control': 'no-cache',
 };
 const asset = (env, path) => env.ASSETS.fetch('https://assets.local' + path);
 // Cache entries are keyed by the trusted digest, never by client parameters or cookies.
@@ -99,6 +99,17 @@ export default {
     const path = url.pathname;
     if (path.startsWith('/source/') || !['GET', 'HEAD'].includes(method))
       return new Response(null, { status: 404 });
+    // Legacy links must work even when scripts or service workers are unavailable.
+    if (path === '/update') {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: url.searchParams.has('en') ? '/en/' : '/',
+          'Cache-Control': 'no-store',
+          'Referrer-Policy': 'no-referrer',
+        },
+      });
+    }
     if (path === '/index.html' || Object.hasOwn(routes, path + '/')) {
       url.pathname = path === '/index.html' ? '/' : path + '/';
       return Response.redirect(url.href, 301);
@@ -121,11 +132,8 @@ export default {
     const h = new Headers(res.headers);
     for (const [k, v] of Object.entries(headers)) h.set(k, v);
     if (path === '/api/version') h.set('Content-Type', 'application/json');
-    if (path === '/update' || path === '/update.js') {
-      h.set('Cache-Control', 'no-store');
-      h.set('X-Robots-Tag', 'noindex');
-      if (path === '/update') h.set('Content-Type', 'text/html; charset=utf-8');
-    }
+    if (path === '/manrope-latin.woff2' || path === '/waveform.svg' || path === '/logo.svg')
+      h.set('Cache-Control', 'public, max-age=86400');
     if (page) {
       h.set('Content-Type', 'text/html; charset=utf-8');
       h.set(
