@@ -1,0 +1,96 @@
+<header class="top">
+ <div class="bar">
+  <a class="wordmark" href="#workspace" aria-label="Transcrever Offline"><img src="/logo.svg" alt="" width="36" height="36">Transcrever <span class="badge">Offline</span></a>
+  <nav id="sidebar" aria-label="{{menu}}">
+    <a href="#features">{{features}}</a><a href="#{{stepsid}}">{{how}}</a><a href="#{{faqid}}">{{faq}}</a>
+    <button id="closeMenu" class="quiet" aria-label="{{close}}"><svg><use href="#cross"/></svg></button>
+  </nav>
+  <div class="utilities">
+   {{switch}}
+   <button id="files" aria-label="{{files}}" aria-expanded="false" aria-controls="library"><svg><use href="#folder"/></svg>{{files}}<span id="count" hidden>0</span></button>
+   <button id="openMenu" class="quiet" aria-controls="sidebar" aria-expanded="false" aria-label="{{menu}}"><svg><use href="#menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<div id="shade" hidden></div>
+<main>
+<div id="workspace">
+ <div class="inner">
+ <div id="intro">
+   <h1>{{heading}}</h1>
+   <p class="subtitle">{{intro}}</p>
+ </div>
+ <noscript>{{js}}</noscript>
+ <section id="home" aria-label="{{heading}}">
+  <div id="drop">
+    <div id="selectPane">
+      <svg class="soundfile" viewBox="0 0 120 86" aria-hidden="true">
+       <defs><linearGradient id="leaf" x1="0" y1="0" x2=".85" y2=".9"><stop stop-color="#499463"/><stop offset="1" stop-color="#215e3a"/></linearGradient></defs>
+       <g fill="#edf6e9" stroke="#aecbab" stroke-width="1.35">
+        <rect x="26" y="15" width="42" height="56" rx="8" transform="rotate(-18 47 43)"/>
+        <rect x="53" y="15" width="42" height="56" rx="8" transform="rotate(18 74 43)"/>
+       </g>
+       <path fill="url(#leaf)" stroke="#fff" stroke-width="2" d="M35 18Q35 8 45 8H69L86 25V66Q86 76 76 76H45Q35 76 35 66Z"/>
+       <path d="M68 9V19Q68 26 75 26H85" stroke="none" fill="#a5d2ac"/>
+       <path stroke="#fff" stroke-width="3.7" d="M46 44v5m7-12v19m7-25v31m7-22v14m7-10v5"/>
+       <path stroke="#bc873b" stroke-width="2.5" d="M18 12v9m-4.5-4.5h9M103 55v10m-5-5h10"/>
+      </svg>
+      <h2>{{drop}}</h2>
+      <p class="formats">MP3, M4A, WAV, OGG, OPUS, WebM <span>·</span> <strong>{{limits}}</strong></p>
+      <input type="file" id="file" hidden accept="audio/*,.opus,.ogg,.webm,.m4a">
+      <div class="file-actions">
+       <button id="choose" class="primary"><svg><use href="#folder"/></svg>{{action}}</button>
+       <button id="recMode" aria-pressed="false"><svg><use href="#mic"/></svg>{{rec}}</button>
+      </div>
+    </div>
+    <div id="recordPane" hidden>
+      <svg><use href="#mic"/></svg><h2>{{memo}}</h2>
+      <p class="formats">{{permission}}</p>
+      <div class="file-actions"><button id="record" class="primary"><svg><use href="#mic"/></svg>{{record}}</button>
+      <button id="chooseMode" aria-pressed="true">{{back}}</button></div>
+    </div>
+    <div class="file-options">
+      <label class="lang"><svg><use href="#globe"/></svg>{{language}}
+       <select id="language" disabled autocomplete="off"><option value="{{code}}">{{lang}}</option></select>
+      </label>
+      <button id="help" class="quiet" aria-label="{{how}}"><svg><use href="#info"/></svg></button>
+    </div>
+  </div>
+  <!-- paid-upload -->
+  <div class="benefits">
+    <span><svg><use href="#check"/></svg>{{free}}</span>
+    <span><svg><use href="#lock"/></svg>{{private}}</span>
+    <span><svg><use href="#wifi-off"/></svg>{{offline}}</span>
+  </div>
+  <div class="setup"><span id="status" role="status">{{download}}</span><button id="install" class="quiet">{{install}}</button><button class="quiet" id="sourceInfo">{{licenses}}</button></div>
+  {{sample}}
+ </section>
+ {{working}}
+ <section id="library" hidden aria-label="{{files}}">
+   <div class="shelf"><h2>{{files}}</h2><button id="closeFiles" class="quiet" aria-label="{{close}}"><svg><use href="#cross"/></svg></button></div>
+   <div id="history"></div>
+   <label class="remember"><input id="remember" type="checkbox" autocomplete="off">{{remember}}</label>
+   <p>{{shared}}</p>
+ </section>
+ {{result}}
+ </div>
+</div>
+<article aria-label="{{heading}}">
+ <section class="band" id="features">
+   <div class="wrap"><h2>{{why}}</h2><p class="lead">{{definition}}</p>
+   <div class="feature-grid">{{advantages}}</div></div>
+ </section>
+ <section class="band steps" id="{{stepsid}}">
+  <div class="wrap"><h2>{{howtitle}}</h2>
+   <ol>{{steps}}</ol>
+   <div class="demo" id="{{sampleid}}"><div><h3>{{trytitle}}</h3><p>{{task}}</p><button class="quiet" id="reviewSample"><svg><use href="#play"/></svg>{{test}}</button></div>{{excerpt}}</div>
+  </div>
+ </section>
+ <section class="band" id="uses"><div class="wrap"><h2>{{usetitle}}</h2><div class="use-grid">{{uses}}</div></div></section>
+ <section class="band questions" id="{{faqid}}"><div class="wrap"><h2>{{faqtitle}}</h2>{{questions}}</div></section>
+ <section class="last"><h2>{{again}}</h2><p>{{summary}}</p>
+   <button class="primary create"><svg><use href="#folder"/></svg>{{action}}</button>
+ </section>
+</article>
+<footer><span>Transcrever Offline</span><a href="#{{stepsid}}">{{how}}</a><a href="#{{faqid}}">{{faq}}</a>{{related}}<button id="credits" class="quiet">{{licenses}}</button></footer>
+</main>

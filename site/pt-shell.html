@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{head}}
+<meta name="theme-color" content="#24653e">
+<!-- discovery -->
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<script type="module" src="/visits.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l2.5-8H22l-2 8z"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.6 2.6 0 1 1 4.1 2.3c-1.1.7-1.7 1-1.7 2.5M12 17h.01"/></symbol>
+  <symbol id="wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5.3A16 16 0 0 1 22 8M2 8a17 17 0 0 1 3-1.7M5 12a11 11 0 0 1 4.5-2M14 10a11 11 0 0 1 5 2M8.5 16a6 6 0 0 1 7 0M12 20h.01"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/><rect x="4.5" y="10" width="15" height="11" rx="3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H5a2 2 0 0 0-2 2v10h3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 5 12 7-12 7z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-13v8m4.5-6v4"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="sub" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 12h2m4 0h6M6 16h7m3 0h2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<!-- slot:top -->
+<header class="mobile"><button id="openMenu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu"><svg><use href="#menu"/></svg></button><strong>Transcrever</strong><span class="badge">Offline</span><button class="create primary" aria-label="Nova transcrição"><svg><use href="#plus"/></svg></button></header>
+<div id="shade" hidden></div>
+<aside id="sidebar" aria-label="Navegação">
+  <div class="brand"><img src="/logo.svg" width="35" height="35" alt="">Transcrever <span class="badge">Offline</span><button id="closeMenu" aria-label="Fechar menu"><svg><use href="#cross"/></svg></button></div>
+  <button class="create primary"><svg><use href="#plus"/></svg>Nova transcrição</button>
+  <nav aria-label="Transcrição">
+   <button class="selected" id="start"><svg><use href="#wave"/></svg>{{tool}}</button>
+   <button id="files"><svg><use href="#folder"/></svg>Meus arquivos <span id="count">0</span></button>
+   <button id="micTab"><svg><use href="#mic"/></svg>Gravar áudio</button>
+   {{links}}   <a class="switch" href="/en/" lang="en" hreflang="en"><svg><use href="#globe"/></svg>English</a>
+  </nav>
+  <div class="bottom">
+    <div class="device"><strong id="status" role="status">Transcrição no aparelho</strong><p id="cacheInfo">Antes de desconectar, prepare o navegador.</p><button class="quiet" id="retry">Preparar uso offline</button></div>
+    <button class="quiet" id="credits"><svg><use href="#code"/></svg>Código e licenças</button>
+  </div>
+</aside>
+<main>
+<div id="workspace">
+ <div class="inner">
+ <div id="intro">
+  {{intro}}
+  <div class="benefits">
+    <span><svg aria-hidden="true"><use href="#wifi-off"/></svg>Uso offline</span>
+    <span><svg aria-hidden="true"><use href="#lock"/></svg>Sem upload</span>
+    <span><svg aria-hidden="true"><use href="#check"/></svg>Grátis, sem cadastro</span>
+  </div>
+ </div>
+ <noscript>Ative o JavaScript para transcrever no seu navegador. As instruções estão abaixo.</noscript>
+ <section id="home">
+  <div class="panel">
+   <div class="modes"><button id="chooseMode" aria-pressed="true"><svg><use href="#up"/></svg>Arquivo de áudio</button><button id="recMode" aria-pressed="false"><svg><use href="#mic"/></svg>Gravar áudio</button></div>
+   <label class="lang">Idioma do áudio
+    <select id="language" disabled autocomplete="off"><option value="pt">Português (Brasil)</option></select>
+   </label>
+   <div id="drop">
+    <div id="selectPane">
+     <button class="emblem" aria-label="Abrir arquivo de áudio"><svg><use href="#up"/></svg></button>
+     {{drop}}
+     <p class="formats">MP3, M4A, WAV, OGG, OPUS ou WebM <span>·</span> <strong>Até 10 min e 50 MB</strong></p>
+     <input type="file" id="file" hidden accept="audio/*,.opus,.ogg,.webm,.m4a">
+     <button id="choose" class="primary"><svg><use href="#folder"/></svg>{{action}}</button>
+    </div>
+    <div id="recordPane" hidden>
+     <svg><use href="#mic"/></svg><h2>Grave uma mensagem de voz</h2>
+     <p class="formats">Permita o microfone e mantenha esta aba aberta. Até 10 minutos.</p>
+     <button id="record" class="primary"><svg><use href="#mic"/></svg>Iniciar gravação</button>
+    </div>
+   </div>
+   <div class="options">
+     <label><input id="remember" type="checkbox" autocomplete="off">Guardar áudio e texto neste navegador</label>
+     <button class="quiet" id="help" aria-label="Como funciona"><svg><use href="#info"/></svg></button>
+   </div>
+  </div>
+  <!-- paid-upload -->
+  <div class="setup"><span id="miniState" role="status">Primeiro download · cerca de 36 MB</span><button id="install" class="quiet">Preparar uso offline</button></div>
+ </section>
+ <!-- slot:working -->
+<section id="working" hidden class="panel">
+   <span class="label">Tarefa atual</span><h2 id="filename"></h2><p id="job" role="status"></p>
+   <progress id="progress" max="100"></progress><p id="detail"></p>
+   <p id="preview" hidden></p>
+   <div class="actions"><button class="primary" id="stop" hidden>Parar e transcrever</button><button id="cancel">Cancelar</button></div>
+ </section>
+ <p id="alert" role="alert" hidden></p>
+ <!-- slot:library -->
+<section id="library" aria-label="Suas transcrições">
+  <div class="tabs"><button aria-pressed="false" id="mine">Meus arquivos <span id="total">0</span></button><button aria-pressed="true" id="examples">Exemplo</button></div>
+  <div id="history" hidden></div>
+  <!-- slot:sample -->
+<div class="sample" id="sample">
+    <button id="listen" class="round" aria-label="Ouvir exemplo"><svg><use href="#play"/></svg></button>
+    <div><strong>Festival de música</strong><small>Áudio em português · 00:12</small></div>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+    <button id="try" class="quiet">Transcrever exemplo<svg><use href="#arrow"/></svg></button>
+  </div>
+ <!-- slot:afterSample -->
+ </section>
+ <!-- slot:result -->
+<section id="result" aria-labelledby="title" hidden>
+  <div class="editorHead">
+    <button id="back"><svg><use href="#arrow"/></svg>Voltar</button>
+    <div class="fileMeta">
+      <strong id="title"></strong>
+      <small><span id="duration"></span> · <span id="stats"></span></small>
+    </div>
+    <button id="new" aria-label="Meus arquivos"><svg><use href="#folder"/></svg><span>Meus arquivos</span></button>
+    <button id="another" class="primary" aria-label="Nova transcrição"><svg><use href="#plus"/></svg><span>Nova transcrição</span></button>
+  </div>
+  <div class="editorBody">
+    <div class="document">
+      <div class="editbar">
+        <h2>Revisar transcrição</h2>
+        <button id="search" aria-expanded="false">Localizar e substituir</button><button id="undo" disabled>Desfazer</button>
+      </div>
+      <form id="find" autocomplete="off" spellcheck="false" hidden>
+        <input id="query" aria-label="Localizar" placeholder="Localizar" required>
+        <button type="button" id="nextHit">Próximo trecho</button>
+        <input id="substitute" aria-label="Substituir por" placeholder="Substituir por">
+        <button type="button" id="replaceAll">Substituir tudo</button>
+        <output id="occurrences"></output>
+      </form>
+      <div id="lines"></div>
+      <div class="player">
+        <button id="playback" class="round" aria-label="Reproduzir"><svg><use href="#play"/></svg></button>
+        <div class="track"><input id="seek" type="range" min="0" value="0" step=".01" aria-label="Posição do áudio"></div>
+        <span id="time"></span>
+        <button id="speed" aria-label="Velocidade de reprodução">1×</button>
+      </div>
+    </div>
+    <div class="output">
+      <div class="downloads">
+        <h3>Exportar</h3>
+        <button id="copyText"><svg><use href="#copy"/></svg>Copiar</button>
+        <button id="txt"><b>TXT</b><span>Baixar texto</span><svg><use href="#down"/></svg></button>
+        <button id="srt"><b>SRT</b><span>Baixar legenda</span><svg><use href="#down"/></svg></button>
+        <button id="vtt"><b>VTT</b><span>Legenda WebVTT</span><svg><use href="#down"/></svg></button>
+      </div>
+      <!-- paid-editor -->
+      <div class="storage">
+        <span id="saving" role="status"></span>
+        <button id="save">Guardar neste navegador</button>
+      </div>
+      <p class="hint">Toque no horário para ouvir e no texto para corrigir. O ícone ao lado copia só a frase.</p>
+    </div>
+  </div>
+ </section>
+ <audio id="audio" preload="none"></audio>
+ <!-- slot:end -->
+ </div>
+</div>
+{{article}}
+<footer><span>Transcrever Offline</span><a href="#como-usar">Como usar</a><a href="#duvidas">Dúvidas</a>{{related}}<button id="licenseLink" class="quiet">Código e licenças</button></footer>
+</main>
+<!-- slot:modal -->
+<dialog id="modal" aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Fechar" class="quiet"><svg><use href="#cross"/></svg></button></form>
+<h2 id="modalTitle"></h2>
+<div id="guide">
+  <p>A transcrição é grátis e acontece no seu aparelho. O site não envia o áudio nem o texto a um servidor. Para começar, conecte-se à internet e toque em “Preparar uso offline” para baixar de 34 a 43 MB, conforme o idioma escolhido. Quando aparecer “Pronto para uso offline”, você pode desconectar a internet e reabrir este endereço no mesmo navegador enquanto o cache estiver disponível.</p>
+  <p>Escolha um áudio de até 10 minutos e 50 MB ou grave pelo microfone. A leitura de formatos depende do navegador. Se um arquivo não abrir, tente WAV ou MP3.</p>
+  <p>Revise o texto e os horários. Baixe o texto em TXT ou as legendas em SRT. Se optar por guardar áudio e texto, abra “Meus arquivos” para retomar ou apagar. Sem essa opção, os arquivos são descartados ao recarregar ou fechar esta aba.</p>
+</div>
+<div id="legal" hidden>
+  <p>O áudio, o nome do arquivo e a transcrição ficam no seu aparelho.</p>
+  <!-- release-sources -->
+  <p>Transcrever Offline 0.2.4 © 2026 colaboradores do projeto. Software livre, sem garantia. Você pode usar, modificar e redistribuir o programa nos termos da <a href="/licenses/gpl.txt" target="_blank" rel="noreferrer">GPL v3 ou posterior</a>.</p>
+  <p><a href="https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b" target="_blank" rel="noreferrer">TinyASR</a> e <a href="https://huggingface.co/TelegramMessenger/TinyASR/tree/7a22af6ecb5b28aab96afb92be6b528b079a4d7d" target="_blank" rel="noreferrer">modelos</a> sob GPL v3 ou posterior. Worker adaptado em 28/12/2026 para arquivos com seleção do idioma falado. Silero VAD (<a href="/licenses/silero.txt">MIT</a>) e Manrope (<a href="/licenses/manrope.txt">OFL</a>).</p>
+  <p>Exemplo de áudio: <a href="https://huggingface.co/datasets/google/fleurs" target="_blank" rel="noreferrer">Google FLEURS</a>, pt_br 2714393898864064403.wav e en_us 1003119935936341070.wav, sem alterações, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
+</div>
+</dialog>
+</body></html>

@@ -1,0 +1,20 @@
+{
+  "name": "transcrever-offline",
+  "version": "0.2.4",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare:models": "node prepare.mjs",
+    "start": "node server.mjs",
+    "preview:free": "PUBLIC_ORIGIN=https://offline.example.org PORT=4183 node server.mjs",
+    "test": "node --test tests/*.test.js",
+    "e2e": "node tests/e2e/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0"
+  }
+}
