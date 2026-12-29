@@ -7,6 +7,12 @@ function read(name) {
     'utf8'
   );
 }
+// Decorative assets come only from the local project, never from a recording.
+function artwork(name) {
+  return readFileSync(new URL('./site/' + name + '.svg', import.meta.url), 'utf8')
+    .trim()
+    .replace('<svg ', '<svg aria-hidden="true" focusable="false" class="' + name + '" ');
+}
 function onlineOffer(locale, page, placement) {
   const pt = locale === 'pt';
   const editor = placement === 'editor';
@@ -45,6 +51,8 @@ export function renderPage(path) {
       slots.set(key, blocks.get(key));
     }
     slots.set('switch', shell.match(/<a class="switch" .*?<\/a>/)[0]);
+    slots.set('logo', artwork('logo'));
+    slots.set('waveform', artwork('waveform'));
     shell =
       prefix
         .replace('<body>', '<body class="landing">')

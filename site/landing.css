@@ -127,15 +127,27 @@ html:has(.landing) {
   isolation: isolate;
   background: linear-gradient(#fffefa, var(--surface) 62%);
 }
-.landing #workspace:before {
-  content: '';
+.wordmark .logo {
+  width: 36px;
+  height: 36px;
+  stroke: none;
+}
+.waveArt {
+  overflow: hidden;
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url(/waveform.svg) center 53%/100% 410px no-repeat;
   pointer-events: none;
 }
-.landing #workspace:has(#result:not([hidden])):before {
+.waveArt .waveform {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  transform: translate(-50%, -53%);
+  width: 100%;
+  height: 410px;
+}
+.landing #workspace:has(#result:not([hidden])) .waveArt {
   display: none;
 }
 .landing .inner {
@@ -571,8 +583,9 @@ html:has(.landing) {
   .demo {
     grid-template-columns: 1fr;
   }
-  .landing #workspace:before {
-    background-size: 140% 360px;
+  .waveArt .waveform {
+    width: 140%;
+    height: 360px;
   }
 }
 @media (max-width: 700px) {
@@ -587,7 +600,7 @@ html:has(.landing) {
     gap: 6px;
     letter-spacing: -0.8px;
   }
-  .wordmark img {
+  .wordmark .logo {
     width: 30px;
     height: 30px;
   }
@@ -705,8 +718,9 @@ html:has(.landing) {
   .landing #library {
     padding: 12px 14px;
   }
-  .landing #workspace:before {
-    background-size: 180% 265px;
+  .waveArt .waveform {
+    width: 180%;
+    height: 265px;
   }
   .band,
   .last {

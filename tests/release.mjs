@@ -17,6 +17,10 @@ for (const path of Object.keys(routes)) {
   assert.ok(!html.includes('rel="stylesheet"'));
   assert.ok(html.includes('<style>') && html.includes('/manrope-latin.woff2'));
   assert.ok(!r.headers.get('cache-control').includes('no-transform'));
+  if (path === '/' || path === '/en/') {
+    assert.ok(html.includes('class="waveform"') && html.includes('class="logo"'));
+    assert.ok(!html.includes('/waveform.svg'));
+  }
   const assets = ['app.js', 'visits.js'];
   for (const file of assets) {
     const url = '/' + file + '?v=' + version.sourceSha256.slice(0, 12);
@@ -45,7 +49,7 @@ const hash = async (path) => {
     .digest('hex');
 };
 assert.match(version.sourceSha256, /^[a-f0-9]{64}$/);
-for (const v of ['0.2.0', '0.2.1', '0.2.2', '0.2.3', '0.2.4', version.version]) {
+for (const v of ['0.2.0', '0.2.1', '0.2.2', '0.2.3', '0.2.4', '0.2.5', version.version]) {
   const path = '/source/' + v + '/download';
   assert.equal((await get(path)).status, 404);
   assert.equal((await get(path, { method: 'HEAD' })).status, 404);

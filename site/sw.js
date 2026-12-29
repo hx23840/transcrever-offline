@@ -11,7 +11,6 @@ const shell = [
   '/library.js',
   '/style.css',
   '/landing.css',
-  '/waveform.svg',
   '/app.js',
   '/visits.js',
   '/transcript.js',

@@ -134,8 +134,8 @@ try {
     );
     if (path === '/' || path === '/en/') {
       assert.equal(
-        await p.locator('.wordmark img').getAttribute('src'),
-        '/logo.svg'
+        await p.locator('.wordmark svg.logo').getAttribute('viewBox'),
+        '0 0 40 40'
       );
       assert.equal(await p.locator('.feature-grid > div').count(), 6);
       assert.equal(await p.locator('.steps li').count(), 4);

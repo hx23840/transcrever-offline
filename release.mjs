@@ -71,7 +71,7 @@ function versionShell(bytes) {
 }
 await emit(
   '/api/version',
-  JSON.stringify({ version: '0.2.5', sourceSha256: digest })
+  JSON.stringify({ version: '0.2.6', sourceSha256: digest })
 );
 for (const [path, bytes] of files) {
   if (path === '/index.html' || path.startsWith('/assets/')) continue;
